@@ -1,9 +1,11 @@
-# Easy-Finance — Backend (Phase 1–2)
+# Easy-Finance
 
 A desktop finance management system for small money-lending businesses.
 This delivery is the **Python backend**: FastAPI + SQLAlchemy + SQLite,
 built around an **event-sourced ledger** so every action is auditable and
 no financial record is ever silently lost.
+
+# Backend
 
 ## What's implemented
 
