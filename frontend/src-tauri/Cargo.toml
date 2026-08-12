@@ -1,0 +1,32 @@
+[package]
+name = "easy-finance"
+version = "0.1.0"
+description = "Easy-Finance — desktop finance management for small lending businesses"
+edition = "2021"
+rust-version = "1.70"
+
+[build-dependencies]
+tauri-build = { version = "1", features = [] }
+
+[dependencies]
+tauri = { version = "1", features = ["shell-open", "dialog-message"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Pinned: newer releases of these transitive deps require the `edition2024`
+# Cargo feature, which needs cargo >= 1.85. The build environment here has
+# rustc/cargo 1.75, so we pin to the last versions compatible with edition 2021.
+idna_adapter = "=1.1.0"
+litemap = "=0.7.4"
+zerofrom = "=0.1.5"
+
+[features]
+# this feature is used for production builds where `devPath` points to the filesystem
+# DO NOT REMOVE!!
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

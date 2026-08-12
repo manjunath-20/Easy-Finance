@@ -1,0 +1,35 @@
+services:
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    ports:
+      # Published to the host too (not just the internal docker network) so
+      # you can hit http://localhost:8000/docs directly if needed.
+      - "8000:8000"
+    volumes:
+      # Bind-mounted so your data survives container rebuilds/updates --
+      # these map to the same folders as the non-Docker setup.
+      - ./database:/app/database
+      - ./receipts:/app/receipts
+      - ./backups:/app/backups
+      - ./exports:/app/exports
+      - ./documents:/app/documents
+      - ./logs:/app/logs
+    environment:
+      # Override the placeholder JWT signing secret in production.
+      - SECRET_KEY=${SECRET_KEY:-CHANGE_ME_IN_PRODUCTION_please-set-a-real-secret}
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy

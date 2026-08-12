@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+backend/.venv/
+backend/venv/
+
+# Database + generated files (don't commit real customer data)
+database/finance.db
+receipts/*.pdf
+exports/*
+logs/*
+!logs/.gitkeep
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+
+# Tauri build output + generated backend copy
+frontend/src-tauri/target/
+frontend/src-tauri/backend/
+
+# Env files (may contain secrets)
+.env
+frontend/.env
+backend/.env
